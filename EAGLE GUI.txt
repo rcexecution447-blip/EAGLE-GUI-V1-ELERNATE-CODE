@@ -1,0 +1,313 @@
+--[[
+    EAGLE GUI - ULTIMATE GREEN EDITION [FINAL v31]
+    OWNER: ELERNATE
+    MODIFIED: LOGO IN BOX, ENHANCED TITLE, DOUBLE GREEN DIVIDER, FULL UPDATED DATABASE
+]]
+
+local Players = game:GetService("Players")
+local CoreGui = game:GetService("CoreGui")
+local UserInputService = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+
+-- Cleanup
+for _, v in pairs(CoreGui:GetChildren()) do
+    if v.Name:match("Eagle_") then v:Destroy() end
+end
+
+local ScreenGui = Instance.new("ScreenGui", CoreGui)
+ScreenGui.Name = "Eagle_Final_v31"
+ScreenGui.ResetOnSpawn = false
+
+-- Drag System
+local function makeDraggable(obj)
+    local dragging, dragStart, startPos
+    obj.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true; dragStart = input.Position; startPos = obj.Position
+        end
+    end)
+    UserInputService.InputChanged:Connect(function(input)
+        if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+            local delta = input.Position - dragStart
+            obj.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+        end
+    end)
+    UserInputService.InputEnded:Connect(function() dragging = false end)
+end
+
+-- ==================================================================
+-- LOGIN PAGE (GREEN GLASS)
+-- ==================================================================
+local LoginBox = Instance.new("Frame", ScreenGui)
+LoginBox.Size = UDim2.new(0, 380, 0, 400)
+LoginBox.Position = UDim2.new(0.5, -190, 0.5, -200)
+LoginBox.BackgroundColor3 = Color3.fromRGB(15, 20, 15)
+LoginBox.BackgroundTransparency = 0.15
+Instance.new("UICorner", LoginBox).CornerRadius = UDim.new(0, 15)
+local LStroke = Instance.new("UIStroke", LoginBox); LStroke.Color = Color3.fromRGB(76, 126, 42); LStroke.Thickness = 2
+
+local LTitle = Instance.new("TextLabel", LoginBox)
+LTitle.Text = "Log In"
+LTitle.Size = UDim2.new(1, 0, 0, 80)
+LTitle.Font = Enum.Font.GothamMedium
+LTitle.TextSize = 45
+LTitle.TextColor3 = Color3.new(1,1,1)
+LTitle.BackgroundTransparency = 1
+
+local UserIn = Instance.new("TextBox", LoginBox)
+UserIn.Size = UDim2.new(0, 320, 0, 55)
+UserIn.Position = UDim2.new(0.5, -160, 0.32, 0)
+UserIn.PlaceholderText = "Username Roblox"
+UserIn.BackgroundColor3 = Color3.fromRGB(30, 35, 30)
+UserIn.TextColor3 = Color3.new(1,1,1)
+UserIn.Font = Enum.Font.GothamMedium
+UserIn.TextSize = 16
+Instance.new("UICorner", UserIn)
+
+local KeyIn = Instance.new("TextBox", LoginBox)
+KeyIn.Size = UDim2.new(0, 320, 0, 55)
+KeyIn.Position = UDim2.new(0.5, -160, 0.5, 0)
+KeyIn.PlaceholderText = "Key"
+KeyIn.BackgroundColor3 = Color3.fromRGB(30, 35, 30)
+KeyIn.TextColor3 = Color3.new(1,1,1)
+KeyIn.Font = Enum.Font.GothamMedium
+KeyIn.TextSize = 16
+Instance.new("UICorner", KeyIn)
+
+local LogBtn = Instance.new("TextButton", LoginBox)
+LogBtn.Size = UDim2.new(0, 320, 0, 55)
+LogBtn.Position = UDim2.new(0.5, -160, 0.7, 0)
+LogBtn.Text = "Log in"
+LogBtn.BackgroundColor3 = Color3.fromRGB(76, 126, 42)
+LogBtn.TextColor3 = Color3.new(1,1,1)
+LogBtn.Font = Enum.Font.GothamBold
+LogBtn.TextSize = 20
+Instance.new("UICorner", LogBtn)
+
+-- ==================================================================
+-- MAIN HUB (GREEN THEME + CENTERED HEADER)
+-- ==================================================================
+local MainHub = Instance.new("Frame", ScreenGui)
+MainHub.Size = UDim2.new(0, 500, 0, 420)
+MainHub.Position = UDim2.new(0.5, -250, 0.5, -210)
+MainHub.BackgroundColor3 = Color3.fromRGB(10, 12, 10)
+MainHub.Visible = false
+Instance.new("UICorner", MainHub).CornerRadius = UDim.new(0, 15)
+local HStroke = Instance.new("UIStroke", MainHub); HStroke.Color = Color3.fromRGB(76, 126, 42); HStroke.Thickness = 2
+
+-- HEADER (ENHANCED DESIGN)
+local Header = Instance.new("Frame", MainHub)
+Header.Size = UDim2.new(1, 0, 0, 100)
+Header.BackgroundTransparency = 1
+
+-- LOGO DALAM KOTAK HIJAU
+local LogoBox = Instance.new("Frame", Header)
+LogoBox.Size = UDim2.new(0, 70, 0, 70)
+LogoBox.Position = UDim2.new(0, 20, 0, 15)
+LogoBox.BackgroundColor3 = Color3.fromRGB(20, 40, 20)
+local LBStroke = Instance.new("UIStroke", LogoBox); LBStroke.Color = Color3.fromRGB(76, 126, 42); LBStroke.Thickness = 2
+Instance.new("UICorner", LogoBox).CornerRadius = UDim.new(0, 10)
+
+local EagleLogo = Instance.new("ImageLabel", LogoBox)
+EagleLogo.Size = UDim2.new(0.8, 0, 0.8, 0)
+EagleLogo.Position = UDim2.new(0.1, 0, 0.1, 0)
+EagleLogo.Image = "rbxassetid://84142290849133"
+EagleLogo.BackgroundTransparency = 1
+
+-- NAMA EAGLE GUI
+local Title = Instance.new("TextLabel", Header)
+Title.Text = "EAGLE GUI"
+Title.Position = UDim2.new(0, 105, 0, 18) 
+Title.Size = UDim2.new(0, 250, 0, 40)
+Title.Font = Enum.Font.GothamBlack
+Title.TextSize = 35
+Title.TextColor3 = Color3.fromRGB(76, 126, 42) 
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.BackgroundTransparency = 1
+
+local TitleStroke = Instance.new("UIStroke", Title)
+TitleStroke.Thickness = 2.5
+TitleStroke.Color = Color3.fromRGB(0, 20, 0)
+
+-- PEMBATAS HIJAU ATAS
+local TopDivider = Instance.new("Frame", Header)
+TopDivider.Size = UDim2.new(0, 220, 0, 1)
+TopDivider.Position = UDim2.new(0, 105, 0, 54)
+TopDivider.BackgroundColor3 = Color3.fromRGB(76, 126, 42)
+TopDivider.BackgroundTransparency = 0.5
+TopDivider.BorderSizePixel = 0
+
+-- GARIS PEMBATAS UTAMA
+local Divider = Instance.new("Frame", Header)
+Divider.Size = UDim2.new(0, 250, 0, 2)
+Divider.Position = UDim2.new(0, 105, 0, 58)
+Divider.BackgroundColor3 = Color3.fromRGB(76, 126, 42)
+Divider.BorderSizePixel = 0
+
+local DivGradient = Instance.new("UIGradient", Divider)
+DivGradient.Transparency = NumberSequence.new{
+    NumberSequenceKeypoint.new(0, 0),
+    NumberSequenceKeypoint.new(0.8, 0),
+    NumberSequenceKeypoint.new(1, 1)
+}
+
+local SubTitle = Instance.new("TextLabel", Header)
+SubTitle.Text = "MADE BY ELERNATE V1"
+SubTitle.Position = UDim2.new(0, 105, 0, 65) 
+SubTitle.Size = UDim2.new(0, 200, 0, 20)
+SubTitle.Font = Enum.Font.GothamBold
+SubTitle.TextSize = 14
+SubTitle.TextXAlignment = Enum.TextXAlignment.Left
+SubTitle.BackgroundTransparency = 1
+SubTitle.TextColor3 = Color3.fromRGB(76, 126, 42)
+
+local CloseBtn = Instance.new("TextButton", Header)
+CloseBtn.Size = UDim2.new(0, 40, 0, 40)
+CloseBtn.Position = UDim2.new(1, -50, 0, 25)
+CloseBtn.Text = "✕"
+CloseBtn.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+CloseBtn.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", CloseBtn)
+
+-- SCROLL AREA
+local Scroll = Instance.new("ScrollingFrame", MainHub)
+Scroll.Size = UDim2.new(1, -20, 1, -120)
+Scroll.Position = UDim2.new(0, 10, 0, 110)
+Scroll.BackgroundTransparency = 1
+Scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+Scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+Scroll.ScrollBarThickness = 4
+Scroll.ScrollBarImageColor3 = Color3.fromRGB(76, 126, 42)
+
+local Layout = Instance.new("UIGridLayout", Scroll)
+Layout.CellSize = UDim2.new(0, 225, 0, 160)
+Layout.CellPadding = UDim2.new(0, 15, 0, 15)
+Layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+local function createBigCard(name, loadstr)
+    local Card = Instance.new("Frame", Scroll)
+    Card.BackgroundColor3 = Color3.fromRGB(20, 25, 20)
+    Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 12)
+    local cs = Instance.new("UIStroke", Card); cs.Thickness = 1.5; cs.Color = Color3.fromRGB(40, 50, 40)
+
+    local IconBox = Instance.new("Frame", Card)
+    IconBox.Size = UDim2.new(0, 100, 0, 60)
+    IconBox.Position = UDim2.new(0.5, -50, 0.1, 0)
+    IconBox.BackgroundColor3 = Color3.fromRGB(30, 40, 30)
+    Instance.new("UICorner", IconBox)
+    
+    local Icon = Instance.new("ImageLabel", IconBox)
+    Icon.Size = UDim2.new(0, 45, 0, 45)
+    Icon.Position = UDim2.new(0.5, -22, 0.5, -22)
+    Icon.Image = "rbxassetid://109367054692674"
+    Icon.BackgroundTransparency = 1
+    Icon.ImageColor3 = Color3.fromRGB(76, 126, 42)
+
+    local Label = Instance.new("TextLabel", Card)
+    Label.Size = UDim2.new(1, 0, 0, 30)
+    Label.Position = UDim2.new(0, 0, 0.55, 0)
+    Label.Text = name
+    Label.TextColor3 = Color3.new(1,1,1)
+    Label.Font = Enum.Font.GothamBold
+    Label.TextSize = 14
+    Label.BackgroundTransparency = 1
+
+    local ExecBtn = Instance.new("TextButton", Card)
+    ExecBtn.Size = UDim2.new(0, 180, 0, 35)
+    ExecBtn.Position = UDim2.new(0.5, -90, 0.78, 0)
+    ExecBtn.Text = "▶ Execute"
+    ExecBtn.BackgroundColor3 = Color3.fromRGB(0, 30, 180)
+    ExecBtn.TextColor3 = Color3.new(1,1,1)
+    ExecBtn.Font = Enum.Font.GothamBold
+    ExecBtn.TextSize = 14
+    Instance.new("UICorner", ExecBtn)
+
+    ExecBtn.MouseButton1Click:Connect(function() loadstr() end)
+end
+
+-- ==================================================================
+-- DATABASE SCRIPTS (FULL & UPDATED)
+-- ==================================================================
+local scripts = {
+    {"Fe Adidas R15", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/HarcangiRobloxProjects/AnimationV2/refs/heads/main/script.lua"))() end},
+    {"OpAdmin Supreme", function() local options = {binds_autosave = false} loadstring(game:HttpGet('https://raw.githubusercontent.com/addihallstar/opadminsupreme/refs/heads/main/opadmin_new.lua'))(options) end},
+    {"Ultimate Fling GUI", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/sypcerr/scripts/refs/heads/main/UFGUI", true))() end},
+    {"Sypcerd Collection", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/sypcerr/FECollection/refs/heads/main/script.lua",true))() end},
+    {"Universal Aimbot", function() loadstring(game:HttpGet("https://pastebin.com/raw/D3uy9ypJ", true))() end},
+    {"Universal Aimbot V2", function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Universal-Keyless-Advanced-Aimbot-And-Esp-Gui-90617"))() end},
+    {"Spawn Character", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Errrorguy/spawn-anyone/61573a459b97785b24e8eae620cbd2ae8985764f/spawn-anyone"))() end},
+    {"Paranoia Admin", function() loadstring(game:HttpGet("https://idx.lol/latest.lua"))() end},
+    {"SCP 049 FE", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FrostbitenDev/Scp049-Frostbite/main/SCP049_Final.lua"))() end},
+    {"Blackhole V27", function() loadstring(game:HttpGet("https://pastebin.com/raw/eTb7GBqA"))() end},
+    {"YouTube Music", function() loadstring(game:HttpGet(('https://raw.githubusercontent.com/Dan41/Roblox-Scripts/refs/heads/main/Youtube%20Music%20Player/YoutubeMusicPlayer.lua'),true))() end},
+    {"RSC HUB", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/gObl00x/My-Scripts/refs/heads/main/RSC%20Hub%20by%20gObl00x.lua"))() end},
+    {"MOVE BLOCK V20", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/axionscripts1/Move-Blocks-v20/refs/heads/main/README.md"))() end},
+    {"FE SANDEVISTAN", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/mahowaga51-cmd/FE-Scripts/refs/heads/main/FE%20Sandevistan%20V6"))() end},
+    {"R4D REVAMP V4", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/M1ZZ001/R4D-Revamp/refs/heads/main/Official%20R4D%20Revamp"))() end},
+    {"AVATAR CHANGER", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/darkdexv2/universalavatarchanger/main/avatarchanger"))() end},
+    {"INVISIBLE FLY", function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Invinicible-Flight-R15-45414"))() end},
+    {"LYRA HUB", function() loadstring(game:HttpGet("https://rawscripts.net/raw/Brookhaven-RP-Lyra-Hub-Brookhaven-81184"))() end},
+    {"BACKDOOR SCANNER", function() loadstring(game:HttpGet("https://bitbucket.org/projects_early26/new/raw/0cd464afb03269ef1134a30fc8c407162e88dcac/v1.2.5.lua"))() end},
+    {"LALOL HUB", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/its-LALOL/LALOL-Hub/main/Backdoor-Scanner/script"))() end},
+    {"Tiger X", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/balintTheDevX/Tiger-X-V3/main/Tiger%20X%20V3.5%20Fixed"))() end},
+    {"Brookhaven Sander", function() loadstring(game:HttpGet("https://rawscripts.net/raw/Brookhaven-RP-Sander-XY-35845"))() end},
+    {"Guest666", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/gObl00x/My-Scripts/refs/heads/main/Guest%20666.lua"))() end},
+    {"FE Emotes", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Giangplay/Script/main/Emote.lua"))() end},
+    {"Ro.exploit", function() loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-RoXploit-by-KrystalTeam-9328"))() end},
+    {"Immortality FE", function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-PATCHMA-HUB-v45-universal-hats-plus-aligned-hats-by-MyWorld-30918"))() end},
+    {"John doe", function() loadstring(game:HttpGet("https://pastebin.com/raw/JwUdxg8y"))() end},
+    {"Kidnap FE", function() loadstring(game:HttpGet("https://pastebin.com/raw/vP2D2vnC"))() end},
+    {"R6 FE", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Imagnir/r6_anims_for_r15/main/r6_anims.lua"))() end},
+    {"Sharingan", function() loadstring(game:HttpGet("https://pastebin.com/raw/bidQM5Bz"))() end},
+    {"c00lgui", function() loadstring(game:HttpGet("https://pastebin.com/raw/B7S86t6t"))() end},
+    {"Keyboard", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Xxtan31/Ata/main/deltakeyboardcrack.txt"))() end},
+    {"Dark Hacker", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Angelo-Gitland/Dark-Hacker-Gui-By-Lua-Land-DISCONTINUED/refs/heads/main/Dark%20Hacker%20Gui%20By%20Lua%20Land"))() end},
+    {"Prison Life", function() loadstring(game:HttpGet("https://pastebin.com/raw/BBmCUQo"))() end},
+    {"Ghosthub", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/GhostPlayer352/Test4/main/GhostHub"))() end},
+    {"Hanif GUI", function() loadstring(game:HttpGet("https://pastebin.com/raw/E5k09bh1"))() end},
+    {"F3X PANEL", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/SkireScripts/F3X-Panel/main/Main.lua"))() end},
+    {"Zenix mods", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/ZynixMoz/SkyeMoz/refs/heads/main/MozCraft/Main"))() end}
+}
+
+for _, s in pairs(scripts) do
+    createBigCard(s[1], s[2])
+end
+
+-- ==================================================================
+-- NAVIGATION & TOGGLE
+-- ==================================================================
+local ToggleBtn = Instance.new("ImageButton", ScreenGui)
+ToggleBtn.Size = UDim2.new(0, 65, 0, 65)
+ToggleBtn.Position = UDim2.new(0, 10, 0.5, -32)
+ToggleBtn.Image = "rbxassetid://84142290849133"
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(20, 30, 20)
+ToggleBtn.Visible = false
+Instance.new("UICorner", ToggleBtn).CornerRadius = UDim.new(1, 0)
+local tStroke = Instance.new("UIStroke", ToggleBtn); tStroke.Color = Color3.fromRGB(76, 126, 42); tStroke.Thickness = 2
+
+LogBtn.MouseButton1Click:Connect(function()
+    if KeyIn.Text == "EAGLE GUI V1" then
+        LogBtn.Text = "ACCESS GRANTED"
+        task.wait(0.5)
+        LoginBox.Visible = false
+        MainHub.Visible = true
+    else
+        LogBtn.Text = "WRONG KEY"
+        task.wait(1)
+        LogBtn.Text = "Log in"
+    end
+end)
+
+CloseBtn.MouseButton1Click:Connect(function()
+    MainHub.Visible = false
+    ToggleBtn.Visible = true
+end)
+
+ToggleBtn.MouseButton1Click:Connect(function()
+    MainHub.Visible = true
+    ToggleBtn.Visible = false
+end)
+
+makeDraggable(LoginBox)
+makeDraggable(MainHub)
+makeDraggable(ToggleBtn)
